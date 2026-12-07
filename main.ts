@@ -1,12 +1,20 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const partA = "At the Dayton DMV on Third Street, Marcus Webb waits ";
-const partB = "4 hours for a license renewal, sighing, 'This line moves ";
-const partC = "so fast.'";
+function resolveOutDir(): string {
+  return process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || "/output";
+}
 
-const line = partA + partB + partC;
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), line, "utf8");
-console.log(line);
+function saveForecast(text: string, dir: string): void {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "entry.txt"), text, "utf8");
+}
+
+const scene = "At the Dayton DMV on Third Street, Marcus Webb waits ";
+const wait = "4 hours for a license renewal, sighing, ";
+const quip = "'This line moves so fast.'";
+
+const forecast = scene + wait + quip;
+
+saveForecast(forecast, resolveOutDir());
+console.log(forecast);
